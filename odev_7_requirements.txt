@@ -1,0 +1,288 @@
+﻿ÖNCEDEN EĞİTİLMİŞ MODELLER KULLANILARAK DUYGU ANALİZİ
+
+
+1.
+Gerekli Kütüphanelerin Kurulumu
+
+
+* * Modern dil modelleri derin
+öğrenme altyapılarına ihtiyaç duyar. koda başlamadan önce geliştirme
+ortamlarında (terminal veya komut satırı üzerinden) transformers
+kütüphanesini ve arka planda matematiksel hesaplamaları yapacak olan torch (PyTorch)
+kütüphanesini kurmaları gerekir (pip install transformers torch).
+
+
+
+
+
+
+2.
+Kütüphaneyi Çağırma ve Pipeline Oluşturma
+
+
+   *    * kodlarında sadece from transformers
+import pipeline modülünü içe aktarırlar. Pipeline (ardışık düzen),
+metin işleme ve model tahminleme süreçlerini tek satırda birleştiren hazır
+bir yapıdır.
+
+
+
+
+
+
+3.
+Doğru Modeli Seçme ve Yükleme
+
+
+      *       * Hugging Face platformunda
+(yapay zeka modelleri için bir nevi GitHub) on binlerce model bulunur.
+Türkçe diline özel olarak eğitilmiş bir duygu analizi modelinin etiketini
+(örneğin "savasy/bert-base-turkish-sentiment-cased")
+bularak pipeline içine tanımlar.
+      * Model ilk kez
+çalıştırıldığında gerekli ağırlık dosyaları internetten indirilir ve
+belleğe yüklenir.
+
+
+
+
+
+
+4.
+Ham Veriyi Modele Gönderme
+
+
+         *          * Geleneksel yöntemin aksine,
+Transformer modellerinde uzun uzadıya kelime temizliği (küçük harfe
+çevirme, noktalama işaretlerini silme) veya vektörleştirme (TF-IDF, Bag of
+Words) işlemlerine gerek yoktur. Model bağlamı ve cümle yapısını kendi iç
+mekanizmalarıyla anlar.
+         * incelemek istedikleri ham
+metin listesini veya pandas
+ile bir veri setinden çektikleri yorum sütununu doğrudan bu pipeline'a
+beslerler.
+
+
+
+
+
+
+5.
+Sonuçları Ayrıştırma ve Yorumlama
+
+
+            *             * Model, kendisine verilen
+her bir metin için otomatik olarak iki temel bilgi döndürür:
+
+            * Etiket (Label):
+Metnin sınıfı (Positive/Negative vb.).
+            * Güven Skoru
+(Score): Modelin bu tahmine yüzde kaç olasılıkla emin olduğu (0 ile 1
+arasında bir değer).
+
+            * yapması gereken son adım,
+bu çıktıları bir döngü ile okuyup ayrıştırmak ve bir tabloya yazdırarak
+raporlamaktır.
+
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+Bir word dokümanına bu
+soruların cevapları KENDİ CÜMLELERİNİZLE, YAPAY ZEKA ÇIKTISI OLMADAN ve en alta
+grup üyelerinin katılım yüzdelerini yazarak gönderin.
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+YAPAY ZEKA ÇIKTISI
+ÖDEVLERE -100 PUAN VERİLECEKTİR.
+
+
+
+
+ 
+
+
+
+
+HER GRUPTAN TEK BİR
+GÖNDERİM OLSUN.
+
+
+
+
+İSİMLENDİRME ÖDEV7_GRUP_NO
+Şeklinde.
+
+
+
+
+ÖNCEDEN EĞİTİLMİŞ MODELLER KULLANILARAK DUYGU ANALİZİ
+
+
+1.
+Gerekli Kütüphanelerin Kurulumu
+
+
+               *                * Modern dil modelleri derin
+öğrenme altyapılarına ihtiyaç duyar. koda başlamadan önce geliştirme
+ortamlarında (terminal veya komut satırı üzerinden) transformers
+kütüphanesini ve arka planda matematiksel hesaplamaları yapacak olan torch (PyTorch)
+kütüphanesini kurmaları gerekir (pip install transformers torch).
+
+
+
+
+
+
+2.
+Kütüphaneyi Çağırma ve Pipeline Oluşturma
+
+
+                  *                   * kodlarında sadece from transformers
+import pipeline modülünü içe aktarırlar. Pipeline (ardışık düzen),
+metin işleme ve model tahminleme süreçlerini tek satırda birleştiren hazır
+bir yapıdır.
+
+
+
+
+
+
+3.
+Doğru Modeli Seçme ve Yükleme
+
+
+                     *                      * Hugging Face platformunda
+(yapay zeka modelleri için bir nevi GitHub) on binlerce model bulunur.
+Türkçe diline özel olarak eğitilmiş bir duygu analizi modelinin etiketini
+(örneğin "savasy/bert-base-turkish-sentiment-cased")
+bularak pipeline içine tanımlar.
+                     * Model ilk kez
+çalıştırıldığında gerekli ağırlık dosyaları internetten indirilir ve
+belleğe yüklenir.
+
+
+
+
+
+
+4.
+Ham Veriyi Modele Gönderme
+
+
+                        *                         * Geleneksel yöntemin aksine,
+Transformer modellerinde uzun uzadıya kelime temizliği (küçük harfe
+çevirme, noktalama işaretlerini silme) veya vektörleştirme (TF-IDF, Bag of
+Words) işlemlerine gerek yoktur. Model bağlamı ve cümle yapısını kendi iç
+mekanizmalarıyla anlar.
+                        * incelemek istedikleri ham
+metin listesini veya pandas
+ile bir veri setinden çektikleri yorum sütununu doğrudan bu pipeline'a
+beslerler.
+
+
+
+
+
+
+5.
+Sonuçları Ayrıştırma ve Yorumlama
+
+
+                           *                            * Model, kendisine verilen
+her bir metin için otomatik olarak iki temel bilgi döndürür:
+
+                           * Etiket (Label):
+Metnin sınıfı (Positive/Negative vb.).
+                           * Güven Skoru
+(Score): Modelin bu tahmine yüzde kaç olasılıkla emin olduğu (0 ile 1
+arasında bir değer).
+
+                           * yapması gereken son adım,
+bu çıktıları bir döngü ile okuyup ayrıştırmak ve bir tabloya yazdırarak
+raporlamaktır.
+
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+Bir word dokümanına bu
+soruların cevapları KENDİ CÜMLELERİNİZLE, YAPAY ZEKA ÇIKTISI OLMADAN ve en alta
+grup üyelerinin katılım yüzdelerini yazarak gönderin.
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+YAPAY ZEKA ÇIKTISI
+ÖDEVLERE -100 PUAN VERİLECEKTİR.
+
+
+
+
+ 
+
+
+
+
+HER GRUPTAN TEK BİR
+GÖNDERİM OLSUN.
+
+
+
+
+İSİMLENDİRME ÖDEV7_GRUP_NO
+şeklinde.
